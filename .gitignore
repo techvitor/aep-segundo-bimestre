@@ -1,0 +1,23 @@
+# ===== Build / Maven =====
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+
+# ===== Banco H2 (gerado em runtime, contem dados locais) =====
+data/
+*.db
+*.mv.db
+*.trace.db
+
+# ===== IDEs =====
+.idea/
+*.iml
+.vscode/
+
+# ===== Logs e temporarios =====
+*.log
+*.tmp
+.DS_Store
+
+# ===== JDK local (caso seja copiado para dentro do projeto) =====
+.jdks/

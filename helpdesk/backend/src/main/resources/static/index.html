@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Chamados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="auth-screen" id="auth-screen" hidden>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="dot">C</span>
+        <span>Central de Chamados</span>
+      </div>
+
+      <form id="form-login" class="auth-form">
+        <h1>Entrar</h1>
+        <p class="auth-sub">Acesse com seu login e senha.</p>
+
+        <div class="field">
+          <label>Login</label>
+          <input type="text" id="login-usuario" autocomplete="username" placeholder="seu login" />
+        </div>
+        <div class="field">
+          <label>Senha</label>
+          <input type="password" id="login-senha" autocomplete="current-password" placeholder="sua senha" />
+        </div>
+
+        <div class="auth-error" id="login-erro"></div>
+        <button type="submit" class="btn btn-primary auth-btn">Entrar</button>
+
+        <p class="auth-switch">
+          Nao tem conta?
+          <a href="#" id="ir-cadastro">Cadastre-se como cliente</a>
+        </p>
+
+        <div class="auth-hint">
+          <strong>Para testar:</strong><br />
+          Gestor — login <code>gestor</code> / senha <code>gestor123</code><br />
+          Cliente — login <code>usuario</code> / senha <code>usuario123</code>
+        </div>
+      </form>
+
+      <form id="form-cadastro" class="auth-form" hidden>
+        <h1>Criar conta</h1>
+        <p class="auth-sub">Cadastro de cliente para abrir e consultar chamados.</p>
+
+        <div class="field">
+          <label>Nome</label>
+          <input type="text" id="cad-nome" placeholder="seu nome" />
+        </div>
+        <div class="field">
+          <label>Login</label>
+          <input type="text" id="cad-login" autocomplete="username" placeholder="escolha um login" />
+        </div>
+        <div class="field">
+          <label>Senha</label>
+          <input type="password" id="cad-senha" autocomplete="new-password" placeholder="crie uma senha" />
+        </div>
+
+        <div class="auth-error" id="cad-erro"></div>
+        <button type="submit" class="btn btn-primary auth-btn">Cadastrar e entrar</button>
+
+        <p class="auth-switch">
+          Ja tem conta?
+          <a href="#" id="ir-login">Voltar para o login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <div class="app" id="app-screen" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="dot">C</span>
+        <span>Central de Chamados</span>
+      </div>
+
+      <nav id="nav"></nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="user-box">
+        <div class="user-info">
+          <span class="user-name" id="user-name"></span>
+          <span class="user-role" id="user-role"></span>
+        </div>
+        <button class="btn btn-ghost btn-logout" id="btn-logout">Sair</button>
+      </div>
+    </aside>
+
+    <main class="main" id="view"></main>
+  </div>
+
+  <div class="modal-overlay" id="modal-sucesso" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="modal-icon">&#10003;</div>
+      <h2 id="modal-titulo">Chamado aberto com sucesso!</h2>
+      <p class="modal-sub">Anote o numero abaixo para acompanhar o andamento.</p>
+      <div class="modal-numero" id="modal-numero">#0000</div>
+      <p class="modal-dica">Use este numero na tela <strong>Consultar chamado</strong>.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-fechar">Abrir outro</button>
+        <button class="btn btn-primary" id="modal-consultar">Consultar este chamado</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
